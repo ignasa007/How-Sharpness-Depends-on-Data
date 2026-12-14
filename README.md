@@ -18,32 +18,30 @@ pip install -r requirements.txt
 ```bash
 # Figure 1
 python eigvals_error_shallow.py
+python eigvals_error_deep.py
+python sharpness_balanced_init.py
 
 # Figure 2
 python comparing_bounds_shallow.py
-
-# Figure 3
 python sharpness_vs_param_norm.py
 
-# Figure 4
-python eigvals_error_deep.py
+# Figure 3
+python effect_of_width.py
+python effect_of_depth.py
 
-# Figure 5
+# Figure 4
 python effect_of_isotropy.py
 
-# Figure 6
-python balanced_network_random_data.py
-python effect_of_depth.py
-python sharpness_balanced_init.py
-
-# Figure 7
+# Figure 5
 python effect_of_dataset_size.py
 
-# Figure 8
+# Figure 6
 python ablation_anisotropic_features.py
 python ablation_unbalanced_weights.py
 python ablation_nonlinear_activation.py
 ```
+
+Plots can be redone, without rerunning the experiments, using `plots.ipynb`.
 
 ## Anistropic Feature Covariance
 
@@ -64,15 +62,15 @@ because the sharpness of the first factor in the right-hand expression vanishes,
 
 3\. *Do we observe this at sub-optimal parameters, i.e. not OLS solutions?* Yes, this can be observed at random weights. I assume you need some constraint on them, but simply sampling $\mathcal{N}(0,1)$ entries is good enough.
 
-## Effect of Anisotropy
-
-1\. *The OLS loss does not depend on the singular value distribution. Is this obvious?* Yes, the OLS loss is given by
+4\. *The OLS loss does not depend on the singular value distribution. Is this obvious?* Yes, the OLS loss is given by
 ```math
 L(W^*; X, Y) = \frac{1}{2n} \left\| (I_n-UU^T)Y \right\|_F^2
 ```
 where $U$ collects the left singular vectors of $X$. Hence, it is independent of the singular values.
 
-2\. *Why do the upper and lower bounds have an exponential trend? Part of the effect must be coming from the features, but is any of it also coming from the weights?* Yes, both increase with sampling variance. It is clear why $\|X\|_2$ increases, but it is hard to predict how $\|W\|_2$ changes since the singular values are not the same, i.e. Assumption 1 does not hold.
+5\. *Why do the upper and lower bounds have an exponential trend? Part of the effect must be coming from the features, but is any of it also coming from the weights?* Yes, both increase with sampling variance. It is clear why $\|X\|_2$ increases, but it is hard to predict how $\|W\|_2$ changes since the singular values are not the same, i.e. Assumption 1 does not hold.
+
+6\. The instability of pseudoinverse is a pain in the ass... I was thinking of how we can use Cor. 1 with Thm. 2 to get something like Thm. 3 for anisotropic features. I don't even know how much I can trust Figure 6a since the OLS simulation uses a highly unstable pseudoinverse, caused by poor conditioning of the input matrix. We could clip the singular values at a minimum, I guess... Still highly anisotropic, but hopefully numerically stable.
 
 ## Citation
 
